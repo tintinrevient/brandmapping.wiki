@@ -1,7 +1,7 @@
 For q-gram algorithm, q stands for the length of the partial string to break a brand's name into.
-For instance, 3-gram for Chemical is {che, hem, emi, mic, ica, cal}.
+For instance, 3-gram for "Chemical" is {che, hem, emi, mic, ica, cal}.
 
-To initialize the fuzzy string match application, an **inverted list** of all the brands is firstly loaded into memory, and the inverted list is in the form of a hashmap as below:
+To initialize the fuzzy string match application, an **inverted list** of all the brands is firstly loaded into memory, and the inverted list is in the form of a hash map as below:
 
 | Partial String      | Set of Brands |
 | ----------- | ----------- |
@@ -28,4 +28,10 @@ For example, when the searched keyword is Chemical, a counter map will be create
 | Air Products & Chemicals Inc. | 6 |
 | Chevron                       | 1 |
 
+
+To compute the matching rate between "Chemical" and "Dow Chemical", the equation is as below:
+
+Matching rate = rate1*0.8 + rate2*0.2;
+rate1 = Counts / Brand's string length - q + 1; (default q-gram is set as q = 3)
+rate2 = Minimum string length of the searched keyword and Brand / Maximum string length of the searched keyword and Brand;
 
